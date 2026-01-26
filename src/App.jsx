@@ -172,24 +172,24 @@ function App() {
               </span>
             </div>
           </div>
-          <div className="w-1/2">
+          <div className="w-1/2 px-5 md:px-0">
             <div className="justify-around xl:flex">
               <a
                 href="#"
-                className=" text-center flex flex-row hover:opacity-65"
+                className="text-center flex hover:opacity-65 transition-opacity items-center"
               >
-                <div className="px-2">
+                <div className="px-2 hidden md:block">
                   <img className="w-6" src="/img/e-mail (1).png" alt="Email" />
                 </div>
-                <div className="text-center place-content-center ">
+                <div className="text-center place-content-center">
                   <span>RafaelAdvoagdo@gmail.com</span>
                 </div>
               </a>
               <a
                 href="#"
-                className="text-center flex flex-row hover:opacity-65"
+                className="text-center flex hover:opacity-65 transition-opacity items-center"
               >
-                <div className="px-2">
+                <div className="px-2 hidden md:block">
                   <img className="w-6" src="/img/whatsapp1.png" alt="numero" />
                 </div>
                 <div className="text-center place-content-center">
@@ -198,9 +198,9 @@ function App() {
               </a>
               <a
                 href="#"
-                className=" text-center flex flex-row hover:opacity-65"
+                className="text-center flex hover:opacity-65 transition-opacity items-center"
               >
-                <div className="px-2">
+                <div className="px-2 hidden md:block">
                   <img
                     className="w-6"
                     src="/img/instagram.png"
@@ -208,7 +208,7 @@ function App() {
                   />
                 </div>
                 <div className="text-center place-content-center">
-                  <span>Advoagdo@gmail.com</span>
+                  <span>Instagram</span>
                 </div>
               </a>
             </div>
@@ -223,12 +223,17 @@ function App() {
           {/* Lado Esquerdo - Texto */}
           <div className="w-full md:w-1/2 flex flex-col gap-6">
             {/* Título */}
-            <h2 className="text-4xl font-bold text-[#D9D9D9]">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#D9D9D9]">
               Seu direito é a minha prioridade
             </h2>
 
             {/* Linha separadora */}
-            <div className="w-20 h-1 bg-green-500 rounded"></div>
+            <div className="rounded flex">
+              <div className="w-25 h-1 bg-green-500 rounded mr-1"></div>
+              <div className="bg-green-500 rounded-2xl h-1 mx-1 w-1"></div>
+              <div className="bg-green-500 rounded-2xl h-1 mx-1 w-1"></div>
+              <div className="bg-green-500 rounded-2xl h-1 mx-1 w-1"></div>
+            </div>
 
             {/* Descrição */}
             <p className="text-gray-100 leading-relaxed">
@@ -259,12 +264,12 @@ function App() {
             <img
               src="/img/rafael-removebg.png"
               alt="Advogado"
-              className="w-100 h-150 object-cover rounded-[70rem]"
+              className="w-100 h-120 object-cover rounded-[70rem]"
             />
           </div>
         </div>
       </section>
-      <section className="w-[160%] bg-gray-900 text-white relative overflow-hidden">
+      <section className="w-full bg-gray-900 text-white relative overflow-hidden">
         {/* Container do letreiro */}
         <div className="overflow-hidden w-full bg-white pb-15 pt-30">
           <div
@@ -404,6 +409,10 @@ function App() {
                       className="w-16 h-16 rounded-full mx-auto mb-4 border border-gray-300 object-cover"
                     />
 
+                    <h4 className="text-sm font-semibold text-[#373737] text-center">
+                      {review.name}
+                    </h4>
+
                     <div className="flex justify-center text-yellow-500 text-xl mb-3">
                       {"★".repeat(review.stars)}
                     </div>
@@ -412,9 +421,6 @@ function App() {
                       “{review.text}”
                     </p>
 
-                    <h4 className="text-sm font-semibold text-[#373737] text-center">
-                      {review.name}
-                    </h4>
                   </div>
                 </div>
               ))}
@@ -426,7 +432,7 @@ function App() {
               disabled={index === 0}
               className="absolute left-0 top-1/2 -translate-y-1/2 bg-[#513928] text-white px-4 py-3 rounded-full shadow-md disabled:opacity-40 hover:scale-105 transition"
             >
-              ⭠
+              <img src="/img/voltar.png" alt="whatsapp" className="w-4" />
             </button>
 
             <button
@@ -434,7 +440,7 @@ function App() {
               disabled={index + visibleCount >= reviews.length}
               className="absolute right-0 top-1/2 -translate-y-1/2 bg-[#513928] text-white px-4 py-3 rounded-full shadow-md disabled:opacity-40 hover:scale-105 transition"
             >
-              ⭢
+              <img src="/img/proximo.png" alt="whatsapp" className="w-4" />
             </button>
           </div>
         </div>
@@ -446,7 +452,7 @@ function App() {
           </h2>
           <div className="w-20 h-2 bg-[#513928] mx-auto mb-20 rounded-md"></div>
           <div className="bg-[#513928] px-5 xl:px-20 py-5 xl:py-20">
-            <h2 className="text-3xl md:text-4xl font-extrabold my-20 xl:my-0 xl:mb-20 text-center leading-0 text-gray-300">
+            <h2 className="text-3xl md:text-4xl font-extrabold my-20 xl:my-0 xl:mb-20 text-center text-gray-300">
               Conheça nosso Escritorio
             </h2>
             <div className="flex justify-center flex-col-reverse md:flex-row items-center">
@@ -456,7 +462,7 @@ function App() {
                     <img
                       src={item.img}
                       alt={item.titulo}
-                      className="w-10 h-10 object-contain"
+                      className="w-7 h-7 object-contain"
                     />
 
                     <div className="flex flex-col justify-center">
@@ -477,7 +483,7 @@ function App() {
                       className="w-11"
                     />
                   </div>
-                  <div className="text-center text-xl place-content-center">
+                  <div className="text-center place-content-center">
                     <span>Falar com advogado</span>
                   </div>
                 </button>
@@ -488,9 +494,7 @@ function App() {
                   width="600"
                   height="450"
                   style={{ border: 0 }}
-                  allowfullscreen=""
                   loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
                 ></iframe>
               </div>
             </div>
@@ -651,7 +655,7 @@ function App() {
         href=""
         className="fixed right-2 bottom-2 h-17 w-17 bg-green-500 rounded-full flex justify-center items-center hover:scale-105"
       >
-        <img src="/img/whatsapp2.png" alt="whatsapp" className="h-12" />
+        <img src="/img/whatsapp2.png" alt="whatsapp" className="w-12" />
       </a>
       <a
         href="#home"
@@ -659,7 +663,7 @@ function App() {
           mostrar ? "block" : "hidden"
         }`}
       >
-        <span className="text-4xl">↑</span>
+        <img src="/img/acima.png" alt="whatsapp" className="w-6" />
       </a>
 
       <style>{`
